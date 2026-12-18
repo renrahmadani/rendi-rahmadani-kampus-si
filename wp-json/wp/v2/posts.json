@@ -1,0 +1,56 @@
+[
+  {
+    "id": 101,
+    "date": "2026-11-13T09:00:00",
+    "date_formatted": "13/11/2026",
+    "slug": "hima-sistem-informasi-leadership-camp",
+    "status": "publish",
+    "type": "post",
+    "link": "/hima-sistem-informasi-leadership-camp/",
+    "author_name": "Rene",
+    "categories": ["HIMA", "Kegiatan"],
+    "featured_media_url": "/wp-content/uploads/2026/12/news-leadership-camp.jpg",
+    "title": {
+      "rendered": "HIMA Sistem Informasi Gelar Leadership Camp untuk Meningkatkan Kemampuan Organisasi Mahasiswa"
+    },
+    "excerpt": {
+      "rendered": "HIMA Sistem Informasi Universitas Buatan menyelenggarakan Leadership Camp untuk meningkatkan kemampuan kepemimpinan, komunikasi, kerja sama tim, dan manajemen organisasi mahasiswa. Kegiatan ini diikuti oleh anggota HIMA Sistem Informasi sebagai salah satu upaya untuk membentuk mahasiswa yang memiliki jiwa kepemimpinan, tanggung jawab, serta mampu berkontribusi secara aktif dalam organisasi. Leadership Camp ini dirancang dengan berbagai rangkaian [...]"
+    }
+  },
+  {
+    "id": 102,
+    "date": "2026-11-24T10:30:00",
+    "date_formatted": "24/11/2026",
+    "slug": "workshop-ui-ux-pengembangan-web-modern",
+    "status": "publish",
+    "type": "post",
+    "link": "/workshop-ui-ux-pengembangan-web-modern/",
+    "author_name": "Rene",
+    "categories": ["Akademik", "Kegiatan"],
+    "featured_media_url": "/wp-content/uploads/2026/12/news-workshop-web.jpg",
+    "title": {
+      "rendered": "Program Studi Sistem Informasi Gelar Workshop UI/UX dan Pengembangan Web Modern"
+    },
+    "excerpt": {
+      "rendered": "Program Studi Sistem Informasi Fakultas Ilmu Komputer Universitas Buatan mengadakan Workshop UI/UX dan Pengembangan Web Modern di Laboratorium Komputer Kampus Victor. Kegiatan ini bertujuan membekali mahasiswa dengan keterampilan perancangan antarmuka berbasis riset pengguna serta implementasi aplikasi web responsif yang sesuai dengan standar industri digital saat ini. Para peserta mendapatkan pendampingan langsung dari dosen dan praktisi [...]"
+    }
+  },
+  {
+    "id": 103,
+    "date": "2026-12-08T14:15:00",
+    "date_formatted": "08/12/2026",
+    "slug": "mahasiswa-si-juara-kompetisi-inovasi-digital",
+    "status": "publish",
+    "type": "post",
+    "link": "/mahasiswa-si-juara-kompetisi-inovasi-digital/",
+    "author_name": "Rene",
+    "categories": ["Prestasi", "Mahasiswa"],
+    "featured_media_url": "/wp-content/uploads/2026/12/news-juara-inovasi.jpg",
+    "title": {
+      "rendered": "Mahasiswa Sistem Informasi Raih Juara 1 Kompetisi Inovasi Digital Tingkat Nasional"
+    },
+    "excerpt": {
+      "rendered": "Tim mahasiswa Program Studi Sistem Informasi Universitas Buatan berhasil meraih Juara 1 pada ajang Kompetisi Inovasi Digital Nasional 2026 melalui karya platform manajemen layanan kampus terintegrasi berbasis analitik data. Prestasi membanggakan ini berhasil diraih setelah menyisihkan puluhan tim dari berbagai perguruan tinggi di seluruh Indonesia melalui tahap seleksi proposal, prototipe, hingga presentasi akhir di hadapan [...]"
+    }
+  }
+]

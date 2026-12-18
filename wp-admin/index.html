@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard &lsaquo; Rendi Rahmadani &#8212; WordPress</title>
+  <meta name="generator" content="WordPress 6.7.1">
+  <link rel="icon" href="/wp-content/uploads/2026/12/logo-si.jpg" type="image/jpeg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f0f0f1;color:#1d2327;display:flex;min-height:100vh}
+    .wp-sidebar{width:200px;background:#1d2327;color:#f0f0f1;flex-shrink:0;padding:16px 0}
+    .wp-sidebar h1{font-size:15px;padding:0 16px 14px;margin:0 0 10px;border-bottom:1px solid #2c3338;color:#fff}
+    .wp-sidebar a{display:block;padding:10px 16px;color:#c3c4c7;text-decoration:none;font-size:13.5px}
+    .wp-sidebar a:hover,.wp-sidebar a.active{background:#2271b1;color:#fff}
+    .wp-main{flex:1;padding:28px 32px;max-width:980px}
+    .wp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .wp-header h2{margin:0;font-size:23px;font-weight:400}
+    .wp-card{background:#fff;border:1px solid #c3c4c7;padding:20px 24px;margin-bottom:22px}
+    .wp-card h3{margin:0 0 14px;font-size:16px}
+    .wp-field{margin-bottom:14px}
+    .wp-field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+    .wp-field input,.wp-field textarea,.wp-field select{width:100%;padding:8px 10px;border:1px solid #8c8f94;border-radius:3px;font-family:inherit;font-size:14px}
+    .wp-field textarea{min-height:90px}
+    .wp-btn{background:#2271b1;color:#fff;border:1px solid #2271b1;padding:8px 16px;border-radius:3px;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-block}
+    .wp-btn:hover{background:#135e96}
+    .wp-btn-secondary{background:#f6f7f7;color:#2271b1;border-color:#2271b1}
+    .wp-btn-danger{background:#d63638;border-color:#d63638}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e2e4e7}
+    th{font-weight:600}
+    .badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;background:#e5f5fa;color:#135e96}
+    @media(max-width:720px){body{flex-direction:column}.wp-sidebar{width:100%}.wp-main{padding:18px}}
+  </style>
+</head>
+<body>
+  <aside class="wp-sidebar">
+    <h1>WP CMS &mdash; Astra</h1>
+    <a href="/wp-admin/" class="active">Posts (Berita)</a>
+    <a href="/berita/">Lihat Halaman Berita</a>
+    <a href="/">Lihat Homepage</a>
+    <a href="/wp-json/wp/v2/posts.json" target="_blank">REST API (wp-json)</a>
+  </aside>
+
+  <main class="wp-main">
+    <div class="wp-header">
+      <h2>Posts &mdash; Kelola Berita CMS</h2>
+      <a href="/berita/" class="wp-btn wp-btn-secondary">Buka /berita/</a>
+    </div>
+
+    <section class="wp-card">
+      <h3>Tambah Berita Baru</h3>
+      <form id="cms-post-form">
+        <div class="wp-field">
+          <label for="post-title">Judul Berita</label>
+          <input id="post-title" type="text" placeholder="Contoh: Seminar Nasional Sistem Informasi 2026" required>
+        </div>
+        <div class="wp-field">
+          <label for="post-cats">Kategori (pisahkan dengan koma)</label>
+          <input id="post-cats" type="text" value="Akademik, Kegiatan" required>
+        </div>
+        <div class="wp-field">
+          <label for="post-image">Gambar Thumbnail</label>
+          <select id="post-image">
+            <option value="/wp-content/uploads/2026/12/news-leadership-camp.jpg">Leadership Camp (news-leadership-camp.jpg)</option>
+            <option value="/wp-content/uploads/2026/12/news-workshop-web.jpg">Workshop Web (news-workshop-web.jpg)</option>
+            <option value="/wp-content/uploads/2026/12/news-juara-inovasi.jpg">Juara Inovasi (news-juara-inovasi.jpg)</option>
+            <option value="/wp-content/uploads/2026/12/about-campus.jpg">Kampus FIK (about-campus.jpg)</option>
+          </select>
+        </div>
+        <div class="wp-field">
+          <label for="post-excerpt">Ringkasan Berita</label>
+          <textarea id="post-excerpt" placeholder="Tulis ringkasan berita..." required></textarea>
+        </div>
+        <button type="submit" class="wp-btn">Publish Berita</button>
+      </form>
+    </section>
+
+    <section class="wp-card">
+      <h3>Daftar Berita Terpublikasi</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Judul</th>
+            <th>Kategori</th>
+            <th>Tanggal</th>
+            <th>Sumber</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="cms-posts-table"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'wp_si_cms_posts_v1';
+      var tbody = document.getElementById('cms-posts-table');
+      var form = document.getElementById('cms-post-form');
+
+      function getCustomPosts() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+      }
+
+      function saveCustomPosts(posts) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      }
+
+      function renderTable(basePosts) {
+        var custom = getCustomPosts();
+        var rows = [];
+
+        custom.forEach(function (p, idx) {
+          rows.push(
+            '<tr>' +
+              '<td><strong>' + p.title + '</strong></td>' +
+              '<td>' + (p.categories || []).join(', ') + '</td>' +
+              '<td>' + p.date + '</td>' +
+              '<td><span class="badge">CMS Browser</span></td>' +
+              '<td><button class="wp-btn wp-btn-danger" data-del-idx="' + idx + '">Hapus</button></td>' +
+            '</tr>'
+          );
+        });
+
+        basePosts.forEach(function (p) {
+          rows.push(
+            '<tr>' +
+              '<td><a href="' + p.link + '"><strong>' + p.title.rendered + '</strong></a></td>' +
+              '<td>' + p.categories.join(', ') + '</td>' +
+              '<td>' + p.date_formatted + '</td>' +
+              '<td><span class="badge">wp-json</span></td>' +
+              '<td><a class="wp-btn wp-btn-secondary" href="' + p.link + '">Lihat</a></td>' +
+            '</tr>'
+          );
+        });
+
+        tbody.innerHTML = rows.join('');
+      }
+
+      var cachedBase = [];
+      fetch('/wp-json/wp/v2/posts.json')
+        .then(function (r) { return r.json(); })
+        .then(function (data) { cachedBase = data; renderTable(cachedBase); })
+        .catch(function () { renderTable([]); });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('post-title').value.trim();
+        var cats = document.getElementById('post-cats').value.split(',').map(function (c) { return c.trim(); }).filter(Boolean);
+        var image = document.getElementById('post-image').value;
+        var excerpt = document.getElementById('post-excerpt').value.trim();
+        var now = new Date();
+        var dateStr = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + now.getFullYear();
+
+        var custom = getCustomPosts();
+        custom.unshift({
+          title: title,
+          categories: cats.length ? cats : ['Berita'],
+          image: image,
+          excerpt: excerpt,
+          author: 'Rene',
+          date: dateStr,
+          url: '/hima-sistem-informasi-leadership-camp/'
+        });
+        saveCustomPosts(custom);
+        form.reset();
+        renderTable(cachedBase);
+        alert('Berita berhasil ditambahkan! Cek halaman /berita/.');
+      });
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-del-idx]');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-del-idx'), 10);
+        var custom = getCustomPosts();
+        custom.splice(idx, 1);
+        saveCustomPosts(custom);
+        renderTable(cachedBase);
+      });
+    })();
+  </script>
+</body>
+</html>

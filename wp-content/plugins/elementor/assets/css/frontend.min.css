@@ -1,0 +1,402 @@
+/* Elementor Page Builder v3.25.10 - Frontend Stylesheet */
+.elementor-section {
+  position: relative;
+  width: 100%;
+}
+
+.elementor-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Hero Slider Section */
+.elementor-hero-slider {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 72vh, 620px);
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.elementor-slides-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.elementor-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.elementor-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.elementor-slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+  transition: transform 6s ease;
+}
+
+.elementor-slide.is-active .elementor-slide-bg {
+  transform: scale(1);
+}
+
+.elementor-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 25, 50, 0.52) 0%,
+    rgba(10, 25, 50, 0.28) 44%,
+    rgba(10, 25, 50, 0.05) 100%
+  );
+}
+
+.elementor-slide-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.hero-kicker {
+  margin: 0 0 2px;
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.08;
+  letter-spacing: 0.4px;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(34px, 4.7vw, 60px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #facc15;
+  line-height: 1.08;
+  letter-spacing: 0.4px;
+  -webkit-text-stroke: 1.4px #1e293b;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+}
+
+.hero-subtitle {
+  margin: 18px 0 0;
+  font-size: clamp(17px, 2vw, 25px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.38;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.elementor-swiper-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.elementor-swiper-button:hover {
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.12);
+}
+
+.elementor-swiper-button-prev {
+  left: 12px;
+}
+
+.elementor-swiper-button-next {
+  right: 12px;
+}
+
+/* Akses Cepat Section */
+.elementor-akses-cepat {
+  padding: 58px 0 44px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.elementor-heading-title {
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.25;
+}
+
+.elementor-section-subtitle {
+  margin: 0 0 42px;
+  font-size: 15px;
+  color: #475569;
+}
+
+.akses-cepat-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.akses-cepat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.akses-cepat-item:hover {
+  transform: translateY(-4px);
+  background-color: #f8fafc;
+}
+
+.akses-cepat-icon {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.akses-cepat-icon svg {
+  width: 74px;
+  height: 74px;
+}
+
+.akses-cepat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.25px;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.akses-cepat-label.is-large {
+  font-size: 16px;
+  letter-spacing: 0.6px;
+}
+
+/* Tentang Program Studi Section */
+.elementor-tentang-prodi {
+  padding: 26px 0 74px;
+  background: #ffffff;
+}
+
+.tentang-prodi-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Interactive Video Player (matching Chrome video controls in screenshot) */
+.wp-video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+  overflow: hidden;
+  border-radius: 2px;
+  user-select: none;
+}
+
+.wp-video-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 10s linear;
+}
+
+.wp-video-player.is-playing .wp-video-poster {
+  transform: scale(1.08);
+}
+
+.wp-video-controls-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 14px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 58%, transparent 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wp-video-controls-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.wp-video-controls-left,
+.wp-video-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wp-video-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.92;
+}
+
+.wp-video-btn:hover {
+  opacity: 1;
+}
+
+.wp-video-time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+.wp-video-progress {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.wp-video-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 99px;
+}
+
+.tentang-eyebrow {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tentang-heading {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.28;
+}
+
+.tentang-desc {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #475569;
+}
+
+.elementor-icon-list-items {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.elementor-icon-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: #475569;
+}
+
+.elementor-icon-list-icon {
+  color: #60a5fa;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.elementor-button {
+  display: inline-block;
+  background-color: #2f55e0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.elementor-button:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .akses-cepat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .tentang-prodi-grid {
+    grid-template-columns: 1fr;
+  }
+  .elementor-slide-inner {
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .akses-cepat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .elementor-hero-slider {
+    height: 430px;
+  }
+}
