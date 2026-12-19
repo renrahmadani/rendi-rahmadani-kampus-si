@@ -1,0 +1,23 @@
+{
+  "name": "Rendi Rahmadani",
+  "description": "Fakultas Ilmu Komputer - Program Studi Sistem Informasi Universitas Buatan",
+  "url": "/",
+  "home": "/",
+  "gmt_offset": 7,
+  "timezone_string": "Asia/Jakarta",
+  "namespaces": [
+    "oembed/1.0",
+    "wp/v2",
+    "wp-site-health/v1",
+    "elementor/v1"
+  ],
+  "routes": {
+    "/wp/v2/posts": {
+      "namespace": "wp/v2",
+      "methods": ["GET"],
+      "_links": {
+        "self": [{ "href": "/wp-json/wp/v2/posts.json" }]
+      }
+    }
+  }
+}

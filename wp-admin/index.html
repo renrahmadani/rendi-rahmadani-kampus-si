@@ -3,101 +3,244 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard &lsaquo; Rendi Rahmadani &#8212; WordPress</title>
+  <title>Log In &lsaquo; Rendi Rahmadani &#8212; WordPress</title>
   <meta name="generator" content="WordPress 6.7.1">
   <link rel="icon" href="/wp-content/uploads/2026/12/logo-si.jpg" type="image/jpeg">
   <style>
     *{box-sizing:border-box}
-    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f0f0f1;color:#1d2327;display:flex;min-height:100vh}
-    .wp-sidebar{width:200px;background:#1d2327;color:#f0f0f1;flex-shrink:0;padding:16px 0}
-    .wp-sidebar h1{font-size:15px;padding:0 16px 14px;margin:0 0 10px;border-bottom:1px solid #2c3338;color:#fff}
-    .wp-sidebar a{display:block;padding:10px 16px;color:#c3c4c7;text-decoration:none;font-size:13.5px}
-    .wp-sidebar a:hover,.wp-sidebar a.active{background:#2271b1;color:#fff}
-    .wp-main{flex:1;padding:28px 32px;max-width:980px}
-    .wp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;background:#f0f0f1;color:#1d2327;min-height:100vh}
+    /* WordPress Login Screen */
+    .wp-login-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+    .wp-login-box{width:100%;max-width:340px}
+    .wp-logo{display:flex;justify-content:center;margin-bottom:20px}
+    .wp-logo a{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#1d2327;color:#fff;text-decoration:none}
+    .wp-login-card{background:#fff;border:1px solid #c3c4c7;box-shadow:0 1px 3px rgba(0,0,0,.04);padding:26px 24px 28px}
+    .wp-login-error{display:none;background:#fff;border-left:4px solid #d63638;box-shadow:0 1px 1px rgba(0,0,0,.04);padding:12px;margin-bottom:16px;font-size:13px;color:#3c434a}
+    .wp-login-error.is-visible{display:block}
+    .wp-login-field{margin-bottom:16px}
+    .wp-login-field label{display:block;font-size:14px;margin-bottom:5px;color:#3c434a}
+    .wp-login-field input[type="text"],.wp-login-field input[type="password"]{width:100%;padding:8px 10px;font-size:18px;border:1px solid #8c8f94;border-radius:4px;background:#fff;color:#2c3338;outline:none}
+    .wp-login-field input:focus{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1}
+    .wp-login-submit-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+    .wp-remember{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#3c434a;cursor:pointer}
+    .wp-btn{background:#2271b1;color:#fff;border:1px solid #2271b1;padding:8px 16px;border-radius:3px;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .wp-btn:hover{background:#135e96;border-color:#135e96}
+    .wp-btn-secondary{background:#f6f7f7;color:#2271b1;border-color:#2271b1}
+    .wp-btn-secondary:hover{background:#f0f0f1;color:#135e96}
+    .wp-btn-danger{background:#d63638;border-color:#d63638}
+    .wp-btn-danger:hover{background:#b32d2e}
+    .wp-login-links{margin-top:16px;padding:0 12px;font-size:13px;display:flex;flex-direction:column;gap:8px}
+    .wp-login-links a{color:#50575e;text-decoration:none}
+    .wp-login-links a:hover{color:#2271b1}
+    .wp-login-hint{margin-top:14px;padding:10px 12px;background:#e5f5fa;border-left:3px solid #2271b1;font-size:12.5px;color:#1d2327}
+
+    /* WordPress Admin Dashboard */
+    .wp-admin-shell{display:none;min-height:100vh}
+    .wp-admin-shell.is-active{display:flex}
+    .wp-sidebar{width:210px;background:#1d2327;color:#f0f0f1;flex-shrink:0;padding:16px 0;display:flex;flex-direction:column}
+    .wp-sidebar h1{font-size:14.5px;padding:0 16px 14px;margin:0 0 8px;border-bottom:1px solid #2c3338;color:#fff;display:flex;align-items:center;gap:8px}
+    .wp-sidebar a,.wp-sidebar button.nav-logout{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 16px;color:#c3c4c7;text-decoration:none;font-size:13.5px;cursor:pointer;font-family:inherit}
+    .wp-sidebar a:hover,.wp-sidebar a.active,.wp-sidebar button.nav-logout:hover{background:#2271b1;color:#fff}
+    .wp-sidebar .nav-spacer{flex:1}
+    .wp-main{flex:1;padding:28px 32px;max-width:1020px;width:100%}
+    .wp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
     .wp-header h2{margin:0;font-size:23px;font-weight:400}
+    .wp-header-actions{display:flex;flex-wrap:wrap;gap:8px}
     .wp-card{background:#fff;border:1px solid #c3c4c7;padding:20px 24px;margin-bottom:22px}
     .wp-card h3{margin:0 0 14px;font-size:16px}
     .wp-field{margin-bottom:14px}
     .wp-field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
     .wp-field input,.wp-field textarea,.wp-field select{width:100%;padding:8px 10px;border:1px solid #8c8f94;border-radius:3px;font-family:inherit;font-size:14px}
     .wp-field textarea{min-height:90px}
-    .wp-btn{background:#2271b1;color:#fff;border:1px solid #2271b1;padding:8px 16px;border-radius:3px;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-block}
-    .wp-btn:hover{background:#135e96}
-    .wp-btn-secondary{background:#f6f7f7;color:#2271b1;border-color:#2271b1}
-    .wp-btn-danger{background:#d63638;border-color:#d63638}
+    .wp-export-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .wp-export-box{border:1px solid #dcdcde;padding:16px;border-radius:3px;background:#f9f9f9}
+    .wp-export-box h4{margin:0 0 6px;font-size:14.5px}
+    .wp-export-box p{margin:0 0 12px;font-size:13px;color:#50575e;line-height:1.5}
     table{width:100%;border-collapse:collapse;font-size:13.5px}
     th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e2e4e7}
     th{font-weight:600}
     .badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;background:#e5f5fa;color:#135e96}
-    @media(max-width:720px){body{flex-direction:column}.wp-sidebar{width:100%}.wp-main{padding:18px}}
+    @media(max-width:760px){
+      .wp-admin-shell.is-active{flex-direction:column}
+      .wp-sidebar{width:100%;padding:10px 0}
+      .wp-main{padding:18px}
+      .wp-export-grid{grid-template-columns:1fr}
+    }
   </style>
 </head>
 <body>
-  <aside class="wp-sidebar">
-    <h1>WP CMS &mdash; Astra</h1>
-    <a href="/wp-admin/" class="active">Posts (Berita)</a>
-    <a href="/berita/">Lihat Halaman Berita</a>
-    <a href="/">Lihat Homepage</a>
-    <a href="/wp-json/wp/v2/posts.json" target="_blank">REST API (wp-json)</a>
-  </aside>
+  <!-- WordPress Login Screen -->
+  <div id="wp-login-screen" class="wp-login-screen">
+    <div class="wp-login-box">
+      <div class="wp-logo">
+        <a href="/" title="Powered by WordPress">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-8.5 10c0-1.26.276-2.455.764-3.532l4.21 11.533C5.534 18.587 3.5 15.533 3.5 12zm8.5 8.5c-.833 0-1.637-.124-2.398-.348l2.548-7.404 2.61 7.152c.017.042.039.078.062.113A8.458 8.458 0 0112 20.5zm1.168-12.464c.511-.027.971-.08.971-.08.457-.054.403-.725-.054-.698 0 0-1.374.108-2.261.108-.833 0-2.234-.108-2.234-.108-.457-.027-.511.671-.054.698 0 0 .433.054.89.08l1.322 3.622-1.856 5.568-3.09-9.19c.511-.027.971-.08.971-.08.457-.054.403-.725-.054-.698 0 0-1.374.108-2.261.108-.159 0-.346-.004-.545-.01A8.488 8.488 0 0112 3.5c2.212 0 4.225.845 5.736 2.231-.037-.002-.072-.007-.11-.007-.833 0-1.425.725-1.425 1.504 0 .698.403 1.29.833 1.988.323.564.699 1.29.699 2.337 0 .725-.279 1.566-.645 2.74l-.846 2.826-3.074-9.083zm4.805 11.158l2.587-7.479c.484-1.209.645-2.176.645-3.036 0-.312-.02-.601-.057-.872A8.457 8.457 0 0120.5 12c0 3.133-1.696 5.869-4.221 7.345l.694-.151z"/></svg>
+        </a>
+      </div>
 
-  <main class="wp-main">
-    <div class="wp-header">
-      <h2>Posts &mdash; Kelola Berita CMS</h2>
-      <a href="/berita/" class="wp-btn wp-btn-secondary">Buka /berita/</a>
-    </div>
+      <div id="wp-login-error" class="wp-login-error">
+        <strong>Error:</strong> Username atau password salah. Gunakan <code>Rene</code> / <code>admin123</code>.
+      </div>
 
-    <section class="wp-card">
-      <h3>Tambah Berita Baru</h3>
-      <form id="cms-post-form">
-        <div class="wp-field">
-          <label for="post-title">Judul Berita</label>
-          <input id="post-title" type="text" placeholder="Contoh: Seminar Nasional Sistem Informasi 2026" required>
+      <form id="wp-login-form" class="wp-login-card">
+        <div class="wp-login-field">
+          <label for="user_login">Username or Email Address</label>
+          <input id="user_login" type="text" autocomplete="username" value="Rene" required>
         </div>
-        <div class="wp-field">
-          <label for="post-cats">Kategori (pisahkan dengan koma)</label>
-          <input id="post-cats" type="text" value="Akademik, Kegiatan" required>
+        <div class="wp-login-field">
+          <label for="user_pass">Password</label>
+          <input id="user_pass" type="password" autocomplete="current-password" placeholder="••••••••" required>
         </div>
-        <div class="wp-field">
-          <label for="post-image">Gambar Thumbnail</label>
-          <select id="post-image">
-            <option value="/wp-content/uploads/2026/12/news-leadership-camp.jpg">Leadership Camp (news-leadership-camp.jpg)</option>
-            <option value="/wp-content/uploads/2026/12/news-workshop-web.jpg">Workshop Web (news-workshop-web.jpg)</option>
-            <option value="/wp-content/uploads/2026/12/news-juara-inovasi.jpg">Juara Inovasi (news-juara-inovasi.jpg)</option>
-            <option value="/wp-content/uploads/2026/12/about-campus.jpg">Kampus FIK (about-campus.jpg)</option>
-          </select>
+        <div class="wp-login-submit-row">
+          <label class="wp-remember"><input id="rememberme" type="checkbox" checked> Remember Me</label>
+          <button type="submit" class="wp-btn">Log In</button>
         </div>
-        <div class="wp-field">
-          <label for="post-excerpt">Ringkasan Berita</label>
-          <textarea id="post-excerpt" placeholder="Tulis ringkasan berita..." required></textarea>
-        </div>
-        <button type="submit" class="wp-btn">Publish Berita</button>
       </form>
-    </section>
 
-    <section class="wp-card">
-      <h3>Daftar Berita Terpublikasi</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Judul</th>
-            <th>Kategori</th>
-            <th>Tanggal</th>
-            <th>Sumber</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="cms-posts-table"></tbody>
-      </table>
-    </section>
-  </main>
+      <div class="wp-login-hint">
+        Demo Login: Username <strong>Rene</strong> &bull; Password <strong>admin123</strong>
+      </div>
+
+      <div class="wp-login-links">
+        <a href="/">&larr; Go to Rendi Rahmadani</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WordPress Admin Dashboard -->
+  <div id="wp-admin-shell" class="wp-admin-shell">
+    <aside class="wp-sidebar">
+      <h1>WordPress 6.7</h1>
+      <a href="/wp-admin/" class="active">Posts (Berita)</a>
+      <a href="/berita/">Lihat Halaman Berita</a>
+      <a href="/">Lihat Homepage</a>
+      <a href="/wp-json/wp/v2/posts.json" target="_blank">REST API (wp-json)</a>
+      <a href="/feed/" target="_blank">RSS Feed (/feed/)</a>
+      <div class="nav-spacer"></div>
+      <button type="button" id="wp-logout-btn" class="nav-logout">Log Out (Rene)</button>
+    </aside>
+
+    <main class="wp-main">
+      <div class="wp-header">
+        <h2>Dashboard &mdash; Kelola Berita CMS</h2>
+        <div class="wp-header-actions">
+          <a href="/berita/" class="wp-btn wp-btn-secondary">Buka /berita/</a>
+          <a href="/" class="wp-btn wp-btn-secondary">Visit Site</a>
+        </div>
+      </div>
+
+      <section class="wp-card">
+        <h3>Tambah Berita Baru</h3>
+        <form id="cms-post-form">
+          <div class="wp-field">
+            <label for="post-title">Judul Berita</label>
+            <input id="post-title" type="text" placeholder="Contoh: Seminar Nasional Sistem Informasi 2026" required>
+          </div>
+          <div class="wp-field">
+            <label for="post-cats">Kategori (pisahkan dengan koma)</label>
+            <input id="post-cats" type="text" value="Akademik, Kegiatan" required>
+          </div>
+          <div class="wp-field">
+            <label for="post-image">Gambar Thumbnail</label>
+            <select id="post-image">
+              <option value="/wp-content/uploads/2026/12/news-leadership-camp.jpg">Leadership Camp (news-leadership-camp.jpg)</option>
+              <option value="/wp-content/uploads/2026/12/news-workshop-web.jpg">Workshop Web (news-workshop-web.jpg)</option>
+              <option value="/wp-content/uploads/2026/12/news-juara-inovasi.jpg">Juara Inovasi (news-juara-inovasi.jpg)</option>
+              <option value="/wp-content/uploads/2026/12/about-campus.jpg">Kampus FIK (about-campus.jpg)</option>
+            </select>
+          </div>
+          <div class="wp-field">
+            <label for="post-excerpt">Ringkasan / Isi Berita</label>
+            <textarea id="post-excerpt" placeholder="Tulis ringkasan atau isi berita..." required></textarea>
+          </div>
+          <button type="submit" class="wp-btn">Publish Berita</button>
+        </form>
+      </section>
+
+      <section class="wp-card">
+        <h3>Daftar Berita Terpublikasi</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Judul</th>
+              <th>Kategori</th>
+              <th>Tanggal</th>
+              <th>Sumber</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="cms-posts-table"></tbody>
+        </table>
+      </section>
+
+      <section class="wp-card">
+        <h3>Export ke WordPress Asli (Bisa Diedit Penuh)</h3>
+        <div class="wp-export-grid">
+          <div class="wp-export-box">
+            <h4>1. WordPress WXR XML (Posts &amp; Pages)</h4>
+            <p>Import di WordPress asli lewat <strong>Tools &rarr; Import &rarr; WordPress</strong>. Termasuk semua berita bawaan + berita baru yang kamu buat di atas.</p>
+            <button type="button" id="btn-export-wxr" class="wp-btn">Download wordpress-export.xml</button>
+          </div>
+          <div class="wp-export-box">
+            <h4>2. Elementor Homepage Template (JSON)</h4>
+            <p>Import di WordPress asli lewat <strong>Templates &rarr; Saved Templates &rarr; Import Templates</strong> untuk mengedit Hero, Akses Cepat &amp; Tentang Prodi di Elementor.</p>
+            <a href="/elementor-homepage-template.json" download="elementor-homepage-template.json" class="wp-btn wp-btn-secondary">Download elementor-homepage.json</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
     (function () {
+      var AUTH_KEY = 'wp_si_admin_logged_in';
       var STORAGE_KEY = 'wp_si_cms_posts_v1';
+      var loginScreen = document.getElementById('wp-login-screen');
+      var adminShell = document.getElementById('wp-admin-shell');
+      var loginForm = document.getElementById('wp-login-form');
+      var loginError = document.getElementById('wp-login-error');
+      var logoutBtn = document.getElementById('wp-logout-btn');
       var tbody = document.getElementById('cms-posts-table');
       var form = document.getElementById('cms-post-form');
+      var exportWxrBtn = document.getElementById('btn-export-wxr');
+
+      function isLoggedIn() {
+        return sessionStorage.getItem(AUTH_KEY) === '1' || localStorage.getItem(AUTH_KEY) === '1';
+      }
+
+      function updateView() {
+        if (isLoggedIn()) {
+          loginScreen.style.display = 'none';
+          adminShell.classList.add('is-active');
+          document.title = 'Dashboard \u2039 Rendi Rahmadani \u2014 WordPress';
+        } else {
+          loginScreen.style.display = 'flex';
+          adminShell.classList.remove('is-active');
+          document.title = 'Log In \u2039 Rendi Rahmadani \u2014 WordPress';
+        }
+      }
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var user = (document.getElementById('user_login').value || '').trim().toLowerCase();
+        var pass = document.getElementById('user_pass').value || '';
+        var remember = document.getElementById('rememberme').checked;
+
+        if ((user === 'rene' || user === 'admin' || user === 'info@universitas.ac.id') && pass === 'admin123') {
+          loginError.classList.remove('is-visible');
+          sessionStorage.setItem(AUTH_KEY, '1');
+          if (remember) localStorage.setItem(AUTH_KEY, '1');
+          updateView();
+        } else {
+          loginError.classList.add('is-visible');
+        }
+      });
+
+      logoutBtn.addEventListener('click', function () {
+        sessionStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem(AUTH_KEY);
+        updateView();
+      });
 
       function getCustomPosts() {
         try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
@@ -107,6 +250,10 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
       }
 
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
       function renderTable(basePosts) {
         var custom = getCustomPosts();
         var rows = [];
@@ -114,9 +261,9 @@
         custom.forEach(function (p, idx) {
           rows.push(
             '<tr>' +
-              '<td><strong>' + p.title + '</strong></td>' +
-              '<td>' + (p.categories || []).join(', ') + '</td>' +
-              '<td>' + p.date + '</td>' +
+              '<td><strong>' + escapeHtml(p.title) + '</strong></td>' +
+              '<td>' + escapeHtml((p.categories || []).join(', ')) + '</td>' +
+              '<td>' + escapeHtml(p.date) + '</td>' +
               '<td><span class="badge">CMS Browser</span></td>' +
               '<td><button class="wp-btn wp-btn-danger" data-del-idx="' + idx + '">Hapus</button></td>' +
             '</tr>'
@@ -126,11 +273,11 @@
         basePosts.forEach(function (p) {
           rows.push(
             '<tr>' +
-              '<td><a href="' + p.link + '"><strong>' + p.title.rendered + '</strong></a></td>' +
-              '<td>' + p.categories.join(', ') + '</td>' +
-              '<td>' + p.date_formatted + '</td>' +
+              '<td><a href="' + escapeHtml(p.link) + '"><strong>' + escapeHtml(p.title.rendered) + '</strong></a></td>' +
+              '<td>' + escapeHtml(p.categories.join(', ')) + '</td>' +
+              '<td>' + escapeHtml(p.date_formatted) + '</td>' +
               '<td><span class="badge">wp-json</span></td>' +
-              '<td><a class="wp-btn wp-btn-secondary" href="' + p.link + '">Lihat</a></td>' +
+              '<td><a class="wp-btn wp-btn-secondary" href="' + escapeHtml(p.link) + '">Lihat</a></td>' +
             '</tr>'
           );
         });
@@ -178,6 +325,46 @@
         saveCustomPosts(custom);
         renderTable(cachedBase);
       });
+
+      // Dynamic WXR 1.2 Export (base + custom posts)
+      exportWxrBtn.addEventListener('click', function () {
+        fetch('/wordpress-export.xml')
+          .then(function (r) { return r.text(); })
+          .then(function (xmlText) {
+            var custom = getCustomPosts();
+            if (custom.length > 0) {
+              var extraItems = custom.map(function (p, i) {
+                var slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('berita-' + (200 + i));
+                var catsXml = (p.categories || ['Berita']).map(function (c) {
+                  return '      <category domain="category" nicename="' + c.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '"><![CDATA[' + c + ']]></category>';
+                }).join('\n');
+                return (
+                  '    <item>\n' +
+                  '      <title><![CDATA[' + p.title + ']]></title>\n' +
+                  '      <dc:creator><![CDATA[Rene]]></dc:creator>\n' +
+                  '      <content:encoded><![CDATA[<p>' + p.excerpt + '</p>]]></content:encoded>\n' +
+                  '      <wp:post_id>' + (200 + i) + '</wp:post_id>\n' +
+                  '      <wp:post_name><![CDATA[' + slug + ']]></wp:post_name>\n' +
+                  '      <wp:status><![CDATA[publish]]></wp:status>\n' +
+                  '      <wp:post_type><![CDATA[post]]></wp:post_type>\n' +
+                  catsXml + '\n' +
+                  '    </item>\n'
+                );
+              }).join('');
+              xmlText = xmlText.replace('  </channel>', extraItems + '  </channel>');
+            }
+            var blob = new Blob([xmlText], { type: 'application/xml' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'wordpress-export.xml';
+            a.click();
+          })
+          .catch(function () {
+            window.location.href = '/wordpress-export.xml';
+          });
+      });
+
+      updateView();
     })();
   </script>
 </body>

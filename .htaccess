@@ -1,10 +1,14 @@
 # Apache / InfinityFree Configuration (ignored by Vercel)
-DirectoryIndex index.html
+DirectoryIndex index.html index.xml index.json
 Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # WordPress authentic routes
+  RewriteRule ^wp-login\.php$ /wp-admin/ [L,R=302]
+  RewriteRule ^wp-json/wp/v2/posts/?$ /wp-json/wp/v2/posts.json [L]
 
   # Enforce trailing slash on existing directories
   RewriteCond %{REQUEST_FILENAME} -d

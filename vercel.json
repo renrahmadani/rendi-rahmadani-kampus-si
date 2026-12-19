@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
+  "rewrites": [
+    { "source": "/wp-login.php", "destination": "/wp-admin/" },
+    { "source": "/wp-json/", "destination": "/wp-json/index.json" },
+    { "source": "/wp-json/wp/v2/posts/", "destination": "/wp-json/wp/v2/posts.json" },
+    { "source": "/feed/", "destination": "/feed/index.xml" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

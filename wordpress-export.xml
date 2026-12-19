@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- WordPress eXtended RSS (WXR) 1.2 Export — Import via WP Admin > Tools > Import > WordPress -->
+<rss version="2.0"
+  xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:wp="http://wordpress.org/export/1.2/">
+  <channel>
+    <title>Rendi Rahmadani</title>
+    <link>https://si-web.test</link>
+    <description>Fakultas Ilmu Komputer - Program Studi Sistem Informasi Universitas Buatan</description>
+    <pubDate>Fri, 18 Dec 2026 14:00:00 +0000</pubDate>
+    <language>id-ID</language>
+    <wp:wxr_version>1.2</wp:wxr_version>
+    <wp:base_site_url>https://si-web.test</wp:base_site_url>
+    <wp:base_blog_url>https://si-web.test</wp:base_blog_url>
+    <generator>https://wordpress.org/?v=6.7.1</generator>
+
+    <wp:author>
+      <wp:author_id>1</wp:author_id>
+      <wp:author_login><![CDATA[Rene]]></wp:author_login>
+      <wp:author_email><![CDATA[info@universitas.ac.id]]></wp:author_email>
+      <wp:author_display_name><![CDATA[Rene]]></wp:author_display_name>
+      <wp:author_first_name><![CDATA[Rendi]]></wp:author_first_name>
+      <wp:author_last_name><![CDATA[Rahmadani]]></wp:author_last_name>
+    </wp:author>
+
+    <wp:category><wp:term_id>2</wp:term_id><wp:category_nicename><![CDATA[hima]]></wp:category_nicename><wp:cat_name><![CDATA[HIMA]]></wp:cat_name></wp:category>
+    <wp:category><wp:term_id>3</wp:term_id><wp:category_nicename><![CDATA[kegiatan]]></wp:category_nicename><wp:cat_name><![CDATA[Kegiatan]]></wp:cat_name></wp:category>
+    <wp:category><wp:term_id>4</wp:term_id><wp:category_nicename><![CDATA[akademik]]></wp:category_nicename><wp:cat_name><![CDATA[Akademik]]></wp:cat_name></wp:category>
+    <wp:category><wp:term_id>5</wp:term_id><wp:category_nicename><![CDATA[prestasi]]></wp:category_nicename><wp:cat_name><![CDATA[Prestasi]]></wp:cat_name></wp:category>
+    <wp:category><wp:term_id>6</wp:term_id><wp:category_nicename><![CDATA[mahasiswa]]></wp:category_nicename><wp:cat_name><![CDATA[Mahasiswa]]></wp:cat_name></wp:category>
+
+    <!-- Page: Beranda -->
+    <item>
+      <title><![CDATA[Beranda]]></title>
+      <dc:creator><![CDATA[Rene]]></dc:creator>
+      <content:encoded><![CDATA[<h2>SELAMAT DATANG — PROGRAM STUDI SISTEM INFORMASI</h2>
+<p>Membangun Masa Depan Digital Berlandaskan Inovasi &amp; Teknologi.</p>
+<h3>Akses Cepat</h3>
+<p>Akses layanan akademik dan sistem informasi Universitas Buatan: Portal Mahasiswa, E-Learning, Portal Dosen, Kerjasama, Kemahasiswaan, Penjaminan Mutu, dan HRMS.</p>
+<h3>Tentang Program Studi — Mengenal Program Studi Sistem Informasi</h3>
+<p>Program Studi Sistem Informasi Fakultas Ilmu Komputer mempersiapkan mahasiswa agar mampu mengintegrasikan teknologi informasi, proses bisnis, dan manajemen untuk menghasilkan solusi digital yang inovatif, adaptif, dan bermanfaat bagi masyarakat.</p>
+<ul>
+<li>Kurikulum relevan dengan perkembangan teknologi</li>
+<li>Dosen berpengalaman dan kompeten</li>
+<li>Pembelajaran berbasis praktik dan proyek</li>
+</ul>]]></content:encoded>
+      <wp:post_id>12</wp:post_id>
+      <wp:post_date><![CDATA[2026-11-10 08:00:00]]></wp:post_date>
+      <wp:post_name><![CDATA[beranda]]></wp:post_name>
+      <wp:status><![CDATA[publish]]></wp:status>
+      <wp:post_type><![CDATA[page]]></wp:post_type>
+    </item>
+
+    <!-- Page: Berita -->
+    <item>
+      <title><![CDATA[Berita]]></title>
+      <dc:creator><![CDATA[Rene]]></dc:creator>
+      <content:encoded><![CDATA[]]></content:encoded>
+      <wp:post_id>15</wp:post_id>
+      <wp:post_date><![CDATA[2026-11-10 08:05:00]]></wp:post_date>
+      <wp:post_name><![CDATA[berita]]></wp:post_name>
+      <wp:status><![CDATA[publish]]></wp:status>
+      <wp:post_type><![CDATA[page]]></wp:post_type>
+    </item>
+
+    <!-- Post 1 -->
+    <item>
+      <title><![CDATA[HIMA Sistem Informasi Gelar Leadership Camp untuk Meningkatkan Kemampuan Organisasi Mahasiswa]]></title>
+      <dc:creator><![CDATA[Rene]]></dc:creator>
+      <content:encoded><![CDATA[<p>HIMA Sistem Informasi Universitas Buatan menyelenggarakan Leadership Camp untuk meningkatkan kemampuan kepemimpinan, komunikasi, kerja sama tim, dan manajemen organisasi mahasiswa. Kegiatan ini diikuti oleh anggota HIMA Sistem Informasi sebagai salah satu upaya untuk membentuk mahasiswa yang memiliki jiwa kepemimpinan, tanggung jawab, serta mampu berkontribusi secara aktif dalam organisasi.</p>
+<p>Leadership Camp ini dirancang dengan berbagai rangkaian kegiatan interaktif di alam terbuka, mulai dari sesi pemaparan materi kepemimpinan adaptif, diskusi studi kasus manajemen program kerja, hingga simulasi pemecahan masalah secara berkelompok.</p>
+<h3>Fokus Pembinaan dan Target Kegiatan</h3>
+<ul>
+<li>Penguatan karakter kepemimpinan yang kolaboratif dan berintegritas di lingkungan Fakultas Ilmu Komputer.</li>
+<li>Peningkatan keterampilan komunikasi efektif, public speaking, dan pengambilan keputusan berbasis data.</li>
+<li>Penyusunan rencana kerja strategis HIMA Sistem Informasi yang selaras dengan visi Program Studi.</li>
+</ul>
+<p>Ketua pelaksana menyampaikan bahwa kegiatan ini diharapkan mampu mempererat solidaritas antaranggota sekaligus melahirkan pengurus yang siap menjalankan program kerja berdampak bagi mahasiswa maupun masyarakat luas.</p>]]></content:encoded>
+      <excerpt:encoded><![CDATA[HIMA Sistem Informasi Universitas Buatan menyelenggarakan Leadership Camp untuk meningkatkan kemampuan kepemimpinan, komunikasi, kerja sama tim, dan manajemen organisasi mahasiswa.]]></excerpt:encoded>
+      <wp:post_id>101</wp:post_id>
+      <wp:post_date><![CDATA[2026-11-13 09:00:00]]></wp:post_date>
+      <wp:post_name><![CDATA[hima-sistem-informasi-leadership-camp]]></wp:post_name>
+      <wp:status><![CDATA[publish]]></wp:status>
+      <wp:post_type><![CDATA[post]]></wp:post_type>
+      <category domain="category" nicename="hima"><![CDATA[HIMA]]></category>
+      <category domain="category" nicename="kegiatan"><![CDATA[Kegiatan]]></category>
+    </item>
+
+    <!-- Post 2 -->
+    <item>
+      <title><![CDATA[Program Studi Sistem Informasi Gelar Workshop UI/UX dan Pengembangan Web Modern]]></title>
+      <dc:creator><![CDATA[Rene]]></dc:creator>
+      <content:encoded><![CDATA[<p>Program Studi Sistem Informasi Fakultas Ilmu Komputer Universitas Buatan mengadakan Workshop UI/UX dan Pengembangan Web Modern di Laboratorium Komputer Kampus Victor. Kegiatan ini bertujuan membekali mahasiswa dengan keterampilan perancangan antarmuka berbasis riset pengguna serta implementasi aplikasi web responsif yang sesuai dengan standar industri digital saat ini.</p>
+<p>Para peserta mendapatkan pendampingan langsung dari dosen pengampu serta praktisi industri dalam menyusun wireframe, design system, hingga mengonversi desain menjadi halaman web interaktif yang cepat dan ramah perangkat mobile.</p>
+<h3>Materi Utama Workshop</h3>
+<ul>
+<li>Pengenalan prinsip Design Thinking, user flow, dan arsitektur informasi untuk sistem layanan akademik.</li>
+<li>Pembuatan prototipe interaktif serta pengujian kegunaan (usability testing) bersama pengguna.</li>
+<li>Implementasi frontend responsif, manajemen konten web modern, dan deployment ke platform cloud.</li>
+</ul>
+<p>Melalui agenda rutin berbasis praktik ini, Program Studi Sistem Informasi terus berkomitmen menjembatani kurikulum akademik dengan kebutuhan dunia kerja.</p>]]></content:encoded>
+      <excerpt:encoded><![CDATA[Program Studi Sistem Informasi Fakultas Ilmu Komputer Universitas Buatan mengadakan Workshop UI/UX dan Pengembangan Web Modern di Laboratorium Komputer Kampus Victor.]]></excerpt:encoded>
+      <wp:post_id>102</wp:post_id>
+      <wp:post_date><![CDATA[2026-11-24 10:30:00]]></wp:post_date>
+      <wp:post_name><![CDATA[workshop-ui-ux-pengembangan-web-modern]]></wp:post_name>
+      <wp:status><![CDATA[publish]]></wp:status>
+      <wp:post_type><![CDATA[post]]></wp:post_type>
+      <category domain="category" nicename="akademik"><![CDATA[Akademik]]></category>
+      <category domain="category" nicename="kegiatan"><![CDATA[Kegiatan]]></category>
+    </item>
+
+    <!-- Post 3 -->
+    <item>
+      <title><![CDATA[Mahasiswa Sistem Informasi Raih Juara 1 Kompetisi Inovasi Digital Tingkat Nasional]]></title>
+      <dc:creator><![CDATA[Rene]]></dc:creator>
+      <content:encoded><![CDATA[<p>Tim mahasiswa Program Studi Sistem Informasi Universitas Buatan berhasil meraih Juara 1 pada ajang Kompetisi Inovasi Digital Nasional 2026 melalui karya platform manajemen layanan kampus terintegrasi berbasis analitik data. Prestasi membanggakan ini berhasil diraih setelah menyisihkan puluhan tim dari berbagai perguruan tinggi di seluruh Indonesia.</p>
+<p>Inovasi yang dikembangkan memadukan kemudahan pelacakan administrasi akademik, notifikasi jadwal real-time, serta dasbor analitik bagi pengelola program studi untuk memantau efektivitas layanan kemahasiswaan.</p>
+<h3>Keunggulan Karya Tim Sistem Informasi</h3>
+<ul>
+<li>Integrasi layanan portal mahasiswa, penjadwalan, dan pelaporan akademik dalam satu antarmuka terpadu.</li>
+<li>Pemanfaatan dasbor visualisasi data untuk mendukung pengambilan keputusan pengelola program studi.</li>
+<li>Arsitektur modular yang ringan, aman, dan mudah dikembangkan untuk kebutuhan institusi pendidikan.</li>
+</ul>
+<p>Pihak Fakultas Ilmu Komputer memberikan apresiasi tinggi atas dedikasi tim serta dosen pembimbing.</p>]]></content:encoded>
+      <excerpt:encoded><![CDATA[Tim mahasiswa Program Studi Sistem Informasi Universitas Buatan berhasil meraih Juara 1 pada ajang Kompetisi Inovasi Digital Nasional 2026.]]></excerpt:encoded>
+      <wp:post_id>103</wp:post_id>
+      <wp:post_date><![CDATA[2026-12-08 14:15:00]]></wp:post_date>
+      <wp:post_name><![CDATA[mahasiswa-si-juara-kompetisi-inovasi-digital]]></wp:post_name>
+      <wp:status><![CDATA[publish]]></wp:status>
+      <wp:post_type><![CDATA[post]]></wp:post_type>
+      <category domain="category" nicename="prestasi"><![CDATA[Prestasi]]></category>
+      <category domain="category" nicename="mahasiswa"><![CDATA[Mahasiswa]]></category>
+    </item>
+  </channel>
+</rss>
